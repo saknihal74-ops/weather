@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="A1">
+    <div class="A2">
+        <input type="text" placeholder="enter city name"
+        spellcheck="false">
+        <button><img src="search.png"></button>
+        <div class="A10">
+            <p>Invalid City Name</p>
+        </div>
+    </div>
+    <div class="A3">
+        <img src="mist.png" class="A3-icon">
+        <h1 class="A4">22°C</h1>
+        <h2 class="A5">Dhaka</h2>
+        <div class="A6">
+         <div class="A7">
+            <img src="humidity.png">
+            <div>
+                <p class="A8">50%</p>
+                <p>Humidity</p>
+            </div>
+        </div>
+        <div class="A7">
+            <img src="wind.png">
+            <div>
+                <p class="A9">15km/h</p>
+                <p>Wind Speed</p>
+            </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+const apiKey = "351412012487540539bdeabec8895afb"
+const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="
+
+const searchBox = document.querySelector(".A2 input")
+const searchBtn = document.querySelector(".A2 button")
+const A3Icon = document.querySelector(".A3-icon")
+
+async function checkweather(city){
+    const response = await fetch(apiUrl + city + `&appid=${apiKey}`)
+
+    if(response.status == 404){
+        document.querySelector(".A10").style.display = "block"
+        document.querySelector(".A3").style.display = "none"
+        return;
+    }
+    else{
+        const data = await response.json();
+    console.log(data);
+
+    document.querySelector(".A3").style.display = "block"
+    document.querySelector(".A10").style.display = "none"
+
+
+    document.querySelector(".A4").innerHTML = Math.round(data.main.temp) + "°C";
+    document.querySelector(".A5").innerHTML = data.name;
+    document.querySelector(".A8").innerHTML = data.main.humidity + "%";
+    document.querySelector(".A9").innerHTML = data.wind.speed + " km/h";
+
+    if(data.weather[0].main == "Clouds"){
+        A3Icon.src = "cloud.png"
+    }
+    else if(data.weather[0].main == "Clear"){
+        A3Icon.src = "sun.png"
+    }
+    else if(data.weather[0].main == "Drizzle"){
+        A3Icon.src = "drizzle.png"
+    }
+    else if(data.weather[0].main == "Rain"){
+        A3Icon.src = "rain.png"
+    }
+    else if(data.weather[0].main == "Snow"){
+        A3Icon.src = "snow.png"
+    }
+    else if(data.weather[0].main == "Mist"){
+        A3Icon.src = "mist.png"
+    }
+
+    }
+}
+
+searchBtn.addEventListener("click" , ()=>{
+    checkweather(searchBox.value)
+})
+
+
+</script>
+</body>  
+</html>
